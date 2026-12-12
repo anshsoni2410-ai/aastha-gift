@@ -91,5 +91,114 @@ document.getElementById("surprise").style.display="block";
 }
 </script>
 
+<div id="quiz" class="card">
+  <h2>Let's Play, Aastha! 💗</h2>
+  <p id="progress">Question 1 of 8</p>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <button id="nextBtn" onclick="nextQuestion()" disabled>Next ❤️</button>
+</div>
+
+<style>
+#quiz { margin-top:30px; }
+#progress { color:#e75480; font-weight:bold; }
+#question { font-size:22px; }
+#options { display:grid; gap:12px; margin:20px 0; }
+#options button {
+  background:#fff0f5;
+  color:#d6336c;
+  border:2px solid #ffb6c1;
+  padding:14px;
+  border-radius:15px;
+  cursor:pointer;
+}
+#options button.selected {
+  background:#e75480;
+  color:white;
+}
+#nextBtn:disabled { opacity:.5; }
+</style>
+
+<script>
+const questions = [
+  {
+    q:"What's your favourite thing about Ansh? 🥹",
+    a:["His smile 😚","His caring nature ❤️","His craziness 😂","Everything about him 💗"]
+  },
+  {
+    q:"Who is more dramatic? 😂",
+    a:["Aastha","Ansh","Both of us 🤣","Definitely Ansh"]
+  },
+  {
+    q:"What would you choose for a perfect date? 🌹",
+    a:["Long drive 🚗","Candlelight dinner 🕯️","Movie night 🎬","Just spending time together ❤️"]
+  },
+  {
+    q:"Who says sorry first after a fight? 🥺",
+    a:["Aastha","Ansh","Whoever misses the other first","Nobody, ego wins 😂"]
+  },
+  {
+    q:"Choose a nickname for Ansh 💕",
+    a:["Cutie","Idiot 😂","My love","My favourite person"]
+  },
+  {
+    q:"What do you want right now? 🫶",
+    a:["A tight hug","A long conversation","A surprise gift 🎁","All of these"]
+  },
+  {
+    q:"How much do you love Ansh? 😏",
+    a:["A little","A lot","More than words can say","Infinite ♾️"]
+  },
+  {
+    q:"One last question... Will you stay with Ansh? ❤️",
+    a:["Of course! 🥹","Always and forever","No escaping me 😂","YESSS! 💍"]
+  }
+];
+
+let current = 0;
+
+function showQuestion() {
+  document.getElementById("progress").innerText =
+    "Question " + (current + 1) + " of 8";
+  document.getElementById("question").innerText =
+    questions[current].q;
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+  document.getElementById("nextBtn").disabled = true;
+
+  questions[current].a.forEach(answer => {
+    const btn = document.createElement("button");
+    btn.innerText = answer;
+    btn.onclick = () => {
+      options.querySelectorAll("button").forEach(b =>
+        b.classList.remove("selected")
+      );
+      btn.classList.add("selected");
+      document.getElementById("nextBtn").disabled = false;
+    };
+    options.appendChild(btn);
+  });
+
+  document.getElementById("nextBtn").innerText =
+    current === 7 ? "Finish 💗" : "Next ❤️";
+}
+
+function nextQuestion() {
+  if (current < 7) {
+    current++;
+    showQuestion();
+  } else {
+    document.getElementById("quiz").innerHTML =
+      "<h1>You're my favourite person, Aastha! 💗</h1>" +
+      "<p>Thank you for playing, my love. Every answer is special, " +
+      "but you are the most special part of my life. 🥹</p>" +
+      "<h2>Forever yours,<br>Ansh ❤️</h2>";
+  }
+}
+
+showQuestion();
+</script>
+
 </body>
 </html>
