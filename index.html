@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -91,381 +90,114 @@ document.getElementById("surprise").style.display="block";
 }
 </script>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Aastha 🖤</title>
+<div id="quiz" class="card">
+  <h2>Let's Play, Aastha! 💗</h2>
+  <p id="progress">Question 1 of 8</p>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <button id="nextBtn" onclick="nextQuestion()" disabled>Next ❤️</button>
+</div>
 
 <style>
-* {
-  box-sizing: border-box;
+#quiz { margin-top:30px; }
+#progress { color:#e75480; font-weight:bold; }
+#question { font-size:22px; }
+#options { display:grid; gap:12px; margin:20px 0; }
+#options button {
+  background:#fff0f5;
+  color:#d6336c;
+  border:2px solid #ffb6c1;
+  padding:14px;
+  border-radius:15px;
+  cursor:pointer;
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  font-family: Georgia, serif;
-  color: #fff0f3;
-  background: radial-gradient(circle at top, #40101f, #10070c 65%);
+#options button.selected {
+  background:#e75480;
+  color:white;
 }
-
-.card {
-  width: 100%;
-  max-width: 430px;
-  padding: 30px 22px;
-  text-align: center;
-  background: rgba(30, 10, 19, 0.95);
-  border: 1px solid #783044;
-  border-radius: 22px;
-  box-shadow: 0 0 35px #6e193755;
-}
-
-h1 {
-  color: #ffb3c7;
-  font-size: 29px;
-}
-
-.subtitle {
-  color: #c99aa8;
-  font-size: 14px;
-  margin-bottom: 25px;
-}
-
-.progress {
-  color: #d99aaa;
-  font-size: 13px;
-  margin-bottom: 20px;
-}
-
-h2 {
-  font-size: 21px;
-  line-height: 1.5;
-  margin-bottom: 25px;
-}
-
-.option {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 12px 0;
-  border: 1px solid #783044;
-  border-radius: 12px;
-  background: #28101b;
-  color: #ffe4eb;
-  font-size: 15px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.option:hover {
-  background: #64243b;
-  border-color: #ff8eae;
-  transform: scale(1.02);
-}
-
-.option.selected {
-  background: #782c48;
-  border-color: #ffb3c7;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-#nextBtn {
-  margin-top: 18px;
-  padding: 13px 30px;
-  border: none;
-  border-radius: 25px;
-  background: #b52f59;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-#result {
-  display: none;
-  line-height: 1.8;
-  color: #ffd6e0;
-}
-
-.heart {
-  font-size: 42px;
-}
+#nextBtn:disabled { opacity:.5; }
 </style>
-</head>
-
-<body>
-
-<div class="card" id="quiz">
-
-  <h1>For Aastha 🖤</h1>
-  <p class="subtitle">A little mystery, a little love...</p>
-
-  <div class="progress" id="progress">Question 1 of 8</div>
-
-  <h2 id="question"></h2>
-
-  <div id="options"></div>
-
-  <button id="nextBtn" disabled onclick="nextQuestion()">
-    Next →
-  </button>
-
-</div>
-
-<div class="card" id="result">
-  <div class="heart">🖤</div>
-  <h1>That's My Girl, Aastha!</h1>
-  <p id="finalMessage"></p>
-  <p>With love, Ansh ❤️</p>
-</div>
 
 <script>
-
 const questions = [
-
-{
-  question: "What's your favourite thing about Ansh? 🥹",
-  options: [
-    "His smile ❤️",
-    "His caring nature 🫶",
-    "His attitude 😏",
-    "Everything about him 🖤"
-  ]
-},
-
-{
-  question: "Who is more dramatic? 😂",
-  options: [
-    "Obviously Ansh 😭",
-    "Definitely Aastha 😂",
-    "Both of us 💀",
-    "It's a competition 🤣"
-  ]
-},
-
-{
-  question: "What would you choose for a perfect date? 🌹",
-  options: [
-    "A night drive 🌙",
-    "A candlelight dinner 🕯️",
-    "A quiet place, just us 🖤",
-    "A spontaneous adventure 🔥"
-  ]
-},
-
-{
-  question: "Who says sorry first after a fight? 🥺",
-  options: [
-    "Ansh, obviously ❤️",
-    "Aastha 😌",
-    "Whoever misses the other first 🫶",
-    "We both act stubborn 😭"
-  ]
-},
-
-{
-  question: "Choose a nickname for Ansh 💕",
-  options: [
-    "My baby 🥹",
-    "My troublemaker 😈",
-    "My favourite person ❤️",
-    "My weakness 🖤"
-  ]
-},
-
-{
-  question: "What do you want right now? 🫶",
-  options: [
-    "A long hug 🤍",
-    "A forehead kiss 💋",
-    "A late-night conversation 🌙",
-    "Ansh right beside me 🖤"
-  ]
-},
-
-{
-  question: "How much do you love Ansh? 😏",
-  options: [
-    "More than words can explain ❤️",
-    "More than he knows 🥹",
-    "Enough to tolerate him 😂",
-    "Infinite. No limits ♾️"
-  ]
-},
-
-{
-  question: "One last question... Which side of Ansh do you want to unlock? 🖤",
-  options: [
-    "😇 Innocent Side",
-    "🖤 Dark Side",
-    "Both. I want to know everything 😈",
-    "Only the side he shows me ❤️"
-  ]
-}
-
+  {
+    q:"What's your favourite thing about Ansh? 🥹",
+    a:["His smile 😚","His caring nature ❤️","His craziness 😂","Everything about him 💗"]
+  },
+  {
+    q:"Who is more dramatic? 😂",
+    a:["Aastha","Ansh","Both of us 🤣","Definitely Ansh"]
+  },
+  {
+    q:"What would you choose for a perfect date? 🌹",
+    a:["Long drive 🚗","Candlelight dinner 🕯️","Movie night 🎬","Just spending time together ❤️"]
+  },
+  {
+    q:"Who says sorry first after a fight? 🥺",
+    a:["Aastha","Ansh","Whoever misses the other first","Nobody, ego wins 😂"]
+  },
+  {
+    q:"Choose a nickname for Ansh 💕",
+    a:["Cutie","Idiot 😂","My love","My favourite person"]
+  },
+  {
+    q:"What do you want right now? 🫶",
+    a:["A tight hug","A long conversation","A surprise gift 🎁","All of these"]
+  },
+  {
+    q:"How much do you love Ansh? 😏",
+    a:["A little","A lot","More than words can say","Infinite ♾️"]
+  },
+  {
+    q:"One last question... Will you stay with Ansh? ❤️",
+    a:["Of course! 🥹","Always and forever","No escaping me 😂","YESSS! 💍"]
+  }
 ];
 
 let current = 0;
-let selected = null;
-let answers = [];
 
 function showQuestion() {
-
-  selected = null;
-
   document.getElementById("progress").innerText =
-    `Question ${current + 1} of ${questions.length}`;
-
+    "Question " + (current + 1) + " of 8";
   document.getElementById("question").innerText =
-    questions[current].question;
+    questions[current].q;
 
-  document.getElementById("options").innerHTML = "";
-
+  const options = document.getElementById("options");
+  options.innerHTML = "";
   document.getElementById("nextBtn").disabled = true;
 
-  questions[current].options.forEach((option, index) => {
-
+  questions[current].a.forEach(answer => {
     const btn = document.createElement("button");
-
-    btn.className = "option";
-    btn.innerText = option;
-
-    btn.onclick = function() {
-
-      selected = index;
-
-      document.querySelectorAll(".option").forEach(b => {
-        b.classList.remove("selected");
-      });
-
+    btn.innerText = answer;
+    btn.onclick = () => {
+      options.querySelectorAll("button").forEach(b =>
+        b.classList.remove("selected")
+      );
       btn.classList.add("selected");
-
       document.getElementById("nextBtn").disabled = false;
     };
-
-    document.getElementById("options").appendChild(btn);
-
+    options.appendChild(btn);
   });
 
   document.getElementById("nextBtn").innerText =
-    current === questions.length - 1 ? "Finish ❤️" : "Next →";
-
+    current === 7 ? "Finish 💗" : "Next ❤️";
 }
 
 function nextQuestion() {
-
-  if (selected === null) return;
-
-  answers[current] = selected;
-
-  if (current < questions.length - 1) {
-
+  if (current < 7) {
     current++;
     showQuestion();
-
   } else {
-
-    document.getElementById("quiz").style.display = "none";
-    document.getElementById("result").style.display = "block";
-
-    const lastAnswer = answers[7];
-
-    let message = "";
-
-    if (lastAnswer === 0) {
-      message = "Aww, you chose the innocent side. Maybe there's more sweetness than mystery in your heart. 😇";
-    } else if (lastAnswer === 1) {
-      message = "Ohh, you chose the dark side. Looks like you're ready for a little mystery. 🖤";
-    } else if (lastAnswer === 2) {
-      message = "Both sides? You really want to discover every little mystery. 😈";
-    } else {
-      message = "That's all that matters. Trust, love and a little mystery between us. ❤️";
-    }
-
-    document.getElementById("finalMessage").innerText = message;
-
+    document.getElementById("quiz").innerHTML =
+      "<h1>You're my favourite person, Aastha! 💗</h1>" +
+      "<p>Thank you for playing, my love. Every answer is special, " +
+      "but you are the most special part of my life. 🥹</p>" +
+      "<h2>Forever yours,<br>Ansh ❤️</h2>";
   }
-
 }
 
 showQuestion();
-
 </script>
-
-</body>
-</html>
-
-const questions = [
-{
-q:"1. What's more tempting?",
-a:["Something forbidden 😈","Something unpredictable","Someone I shouldn't want","A secret nobody knows"]
-},
-{
-q:"2. If you could get away with one thing...",
-a:["Stealing someone's heart","Knowing someone's deepest secret","Breaking someone's rules","Making someone obsessed with me"]
-},
-{
-q:"3. What's your darkest little secret?",
-a:["I overthink everything","I enjoy being mysterious","I like having control","My thoughts aren't as innocent as I look"]
-},
-{
-q:"4. Which sentence sounds more dangerous?",
-a:["Trust me, baby.","You have no idea.","I know what you're thinking.","Don't tempt me."]
-},
-{
-q:"5. What would you rather discover?",
-a:["Someone's hidden desires","Their biggest fear","Their secret obsession","What they never tell anyone"]
-},
-{
-q:"6. In a battle of minds, you would...",
-a:["Play innocent","Read between the lines","Stay three steps ahead","Let them think they won"]
-},
-{
-q:"7. What is more addictive?",
-a:["Attention","Mystery","Tension","The feeling of being someone's weakness"]
-},
-{
-q:"8. If your thoughts were exposed for 10 seconds...",
-a:["I'd laugh it off","I'd disappear","I'd change the subject","Nobody would look at me the same way"]
-},
-{
-q:"9. Pick your favourite red flag:",
-a:["Dangerously charming","Too mysterious","Possessively romantic","Sweet face, wicked mind"]
-},
-{
-q:"10. What's scarier?",
-a:["Someone who knows everything","Someone who says nothing","Someone who remembers everything","Someone who understands you too well"]
-},
-{
-q:"11. If someone challenged your innocent image...",
-a:["I'd prove them wrong","I'd smile","I'd ask what they know","I'd tell them they haven't seen anything yet"]
-},
-{
-q:"12. What would you choose?",
-a:["A love story","A forbidden secret","A dangerous attraction","A story nobody should know"]
-},
-{
-q:"13. What makes you lose control?",
-a:["Eye contact","Whispered compliments","Unexpected confidence","Someone matching my energy"]
-},
-{
-q:"14. If your heart had a locked room...",
-a:["Nobody gets the key","Only one person knows","I've lost the key","Someone already has it"]
-},
-{
-q:"15. FINAL QUESTION: Who are you really?",
-a:["😇 The Innocent Angel","🖤 The Sweet Mystery","😈 The Hidden Devil","👑 A Perfect Mix of Innocent & Dark"]
-}
-];
 
 </body>
 </html>
